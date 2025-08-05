@@ -1,0 +1,162 @@
+const [owner, citizen] = await ethers.getSigners();
+const senv = await SmartEnv.attach("0xa513E6E4b8f2a923D98304ec87F64353C4D5C853");
+const SmartEnv = await ethers.getContractFactory("SmartEnvironment");
+const gtoken = await GreenToken.attach("0x0165878A594ca255338adfa4d48449f69242Eb8F");
+const GreenToken = await ethers.getContractFactory("GreenToken");
+const senv = await SmartEnvironment.attach("0x5FC8d32690cc91D4c39d9d3abcBD16989F875707");
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
+const gToken = await GreenToken.attach("0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9");
+const GreenToken = await ethers.getContractFactory("GreenToken");
+..exit
+const [owner, citizen] = await ethers.getSigners();
+// Get some test accounts
+8afecb367f032d93F642f64180aa3");
+const greenToken = await GreenToken.attach("0x5FbDB231567
+const GreenToken = await ethers.getContractFactory("GreenToken");
+// Attach to GreenToken
+const smartEnv = await SmartEnvironment.at
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
+// Attach to SmartEnvironment
+const [owner, citizen] = await ethers.getSigners();
+// Get some test accounts
+const greenToken = await GreenToken.attach("0x5FbDB231567
+t ethers.getContractFactory("GreenToken");
+const GreenToken = awai
+// Attach to GreenToken
+const SmartEnvironmeconst smartEnv = await SmartEnvironment.attach("0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512");
+// Attach to SmartEnvironment
+.exit
+await smartEnv.submitWast
+await smartEnv.registerCitizen("Alice", "New York");
+const smartEnv = await SmartEnvironment.attach("0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512");
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
+const smenv = await newsmartenv.attach("your smart environment address");
+const newsmartenv = await ethers.getContractFactory("SmartEnvironment");
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
+await smartEnv.submitWasteReport("Plastic waste found", "Central Park");
+// Example: Submit a waste report
+await smartEnv.registerCitizen("Alice", "New York");
+// Example: Register a citizen
+const smartEnv = await
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
+await greenToken.connect(deployer).transfer(smartEnv.target, ethers.parseEther("1000"));
+await greenToke
+// In Hardhat console after deploy
+.exit
+}
+    }
+        return sensorReadings.length;
+    function getSensorReadingCount() public view returns (uint256) {
+    }
+        return wasteReports.length;
+    function getWasteReportCount() public view returns (uint256) {
+    // Helper function - 
+    }
+        emit SensorReadingSubmitted(msg.sender, _fillLevel, block.timestamp); // emit event for sensor reading submission. 
+        sensorReadings.push(SensorReading(msg.sender, _fillLevel, block.timestamp)); // this will ensure that the reading will add to the sensorReadings array. 
+        require(_fillLevel <=100, "Invalid fill level");
+        require(entities[msg.sender].entityType == EntityType.Sensor, "Only sensors can submit readings"); // it will ensure only sensors can submit readings
+    function submitSensorReading(uint256 _fillLevel) public onlyRegistered {
+    // creating a function used for sensors to submit dustbin fill readings. 
+    event SensorReadingSubmitted(address indexed sensor, uint256 fillLevel, uint256 timestamp); // this event emitted when a sensor reading is submitted. 
+    SensorReading[] public sensorReadings;  // dynamic array to store all sensor readings
+    }
+        uint256 timestamp; // this will read the time and this will submit the time reading
+        uint256 fillLevel; // this will show the dustbin fill level in percentage (0-100)
+        address sensor; // used to add sensor's wallet address
+    struct SensorReading{
+    // used to store sensor readings
+    }
+        greenToken.transfer(msg.sender, 10*(10**18)); // reward used to citizen with 10 GreenTokens
+        emit WasteReportSubmitted(msg.sender, _description, _location, block.timestamp); // emit event for report submission
+        wasteReports.push(WasteReport(msg.sender, _description, _location, block.timestamp)); // this push method will add report to the wasteReports array 
+        require(entities[msg.sender].entityType == EntityType.Citizen, "Only citizens can report"); // it will ensure only citizens can submit the reports
+    function submitWasteReport(string memory _description, string memory _location) public onlyRegistered {
+    // this function is used to submit a waste report which is provided by the citizens
+    event WasteReportSubmitted(address indexed reporter, string description, string location, uint256 timestamp); // it will emitted when a waste report is submitted
+    WasteReport[] public wasteReports;
+    // this array will be used to store all waste reports
+    }
+        uint256 timestamp; // this wil submit the time report 
+        string location; // used to store location of waste
+        string description; // used to store report description  
+        address reporter;  // used to store citizen's wallet address
+    struct WasteReport{
+// to create a struct to store waste reports which is provided by citizens
+    }
+        emit EntityRegistered(msg.sender, _name, _location, EntityType.Sensor);
+        entities[msg.sender] = Entity(_name, _location, EntityType.Sensor, true); // save sensor details in mapping
+    function registerSensor(string memory _name, string memory _location) public onlyUnregistered {
+    // this is a function used for sensors to register 
+    }
+        emit EntityRegistered(msg.sender, _name, _location, EntityType.Citizen);
+        entities[msg.sender] = Entity(_name, _location, EntityType.Citizen, true); // to save citizen details in mapping
+    function registerCitizen(string memory _name, string memory _location) public onlyUnregistered {
+    // in this function the program in written in such a way so that citizen can register their details. 
+    } // this modifier will allow only registered users
+        require(entities[msg.sender].isRegistered, "Not registered");_;
+    modifier onlyRegistered(){
+it will highlight the user. 
+    } // this modifier will allow to add only unregistered users if any user is already registered then 
+        require(!entities[msg.sender].isRegistered, "Already Registered");_; 
+    modifier onlyUnregistered(){
+    event EntityRegistered(address indexed user, string name, string location, EntityType entityType); // in this statement new entities will be register
+    mapping(address => Entity) public entities;
+    // it is used for mapping from wallet address to entity details
+    }
+         bool isRegistered;
+        string location;
+        string name;  
+        // there are 4 different entity which is used to store name, location, entityType and isRegistered. 
+    struct Entity{
+    // creating a custom struct to store entity details
+    enum EntityType {None, Citizen, Sensor}  // used to represent entity types
+    // writing a program for Entity Registration 
+    }
+        greenToken = GreenToken(tokenAddress);
+    constructor(address tokenAddress){
+    // this is a constructor used to take address of deployed token contract
+    GreenToken public greenToken;
+    // in this contract going to take a Token reference
+contract SmartEnvironment{
+// Creating a class of Smart Environment 
+// Smart Environment Contract
+}
+    }
+        return true; 
+     emit Transfer(msg.sender, _to, _value);
+        balanceOf[_to] += _value; // this will ensure the amount will add to recipient's balance
+        require(_to != address(0), "Inv        balanceOf[msg.sender] -= _value; // this will ensure the amount will subtract from sender's balance 
+        require(balanceOf[msg.sender] >= _value, "Not enough tokens"); // this require function will ensure the sender has enough tokens
+    function transfer(address _to, uint256 _value) public returns(bool){
+    // using the transfer function to send tokens to another address
+    }
+        emit Transfer(address(0), msg.sender, initialSupply);
+ion to emit the transfer event from "zero address" to deployer
+        // using the transfer funct
+        totalSupply = initialSupply;
+        balanceOf[msg.sender] = initialSupply;
+        // assign all tokens to the deployer
+        uint256 initialSupply = 1000000*(10 ** uint256(decimals));
+        // Mint initial supply to contract deployer
+    // create a constructor function t    constructor(){
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    // in the below code event will be emitted whenever the tokens are transferred
+    mapping(address => uint256) public balanceOf;
+    // mapping function is used to store each address's token balance
+l supply for the given token 
+    uint8 public decimals = 18; // create a token decimal    uint256 public totalSupply; // create a tota
+    string public symbol = 'GT'; // create a token symbol
+    string public name = "GreenToken"; // create a token name
+contract GreenToken{
+// creating a class for Green Token
+// ERC20 Token for Rewards
+pragma solidity ^0.8.20;
+// This projecton ^0.8.20;
+// In this file demonstrating the token rewards for smart environment scenarios
+/** Working on Smart Environment Blockchain - Waste Management is the theme */
+// In this file going to write a code for specific for the Token function 
+await smartEnv.submitWasteReport("Plastic waste found", "Central Park");
+await smartEnv.registerCitizen("Alice", "New York");
+const smartEnv = await SmartEnvironment.attach("0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512");
+const SmartEnvironment = await ethers.getContractFactory("SmartEnvironment");
